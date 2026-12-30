@@ -1,51 +1,44 @@
-class book{
-    String name;
-    String author;
+class book {
+    String bname;
+    String bauthor;
     int price;
-    //default constructor
-    book(){ 
-        name="AMARAVATI KATHALU";
-        author="Abhi";
-        price=500;
+
+    // Default constructor
+    book() {
+        bname = "unknown";
+        bauthor = "unknown";
+        price = 0;
     }
-    // parameterized constructor
-    book(String a,String b,int c){
-        name=a;
-        author=b;
-        price=c;
+
+    // Two-parameter constructor
+    book(String n, String a) {
+        bname = n;
+        bauthor = a;
     }
-    // overloading constructor
-    book(String a, String b){
-        name=a;
-        author=b;
-        price=500;
+
+    // Three-parameter constructor
+    book(String n1, String a1, int p) {
+        bname = n1;
+        bauthor = a1;
+        price = p;
     }
-    // display method
-    void display(){
-        System.out.println("book name:="+name);
-        System.out.println("book author:="+author);
-        System.out.println("book price:="+price);
+
+    void display() {
+        System.out.println("book name=" + bname);
+        System.out.println("book author=" + bauthor);
+        System.out.println("book price=" + price);
+        System.out.println("------------------------------");
     }
-    // driver class
-    public class bookTest {
-        public static void main(String[] args) {
-    // Object using Default Constructor
+}
+
+class driver {
+    public static void main(String[] args) {
         book b1 = new book();
+        book b2 = new book("python", "guido van rossum");
+        book b3 = new book("java", "james gosling", 500);
 
-        // Object using Parameterized Constructor
-        book b2 = new book("The Great Gatsby", "Neil Gaiman", 300);
-
-        // Object using Overloaded Constructor
-        book b3 = new book("A Wrinkle in Time", "Madeleine L'Engle", 299);
-
-        System.out.println("Book 1 Details:");
         b1.display();
-
-        System.out.println("Book 2 Details:");
-        b2  .display();
-
-        System.out.println("Book 3 Details:");
+        b2.display();
         b3.display();
-        }
     }
 }
